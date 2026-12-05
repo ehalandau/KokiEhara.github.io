@@ -31,11 +31,11 @@
       button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     });
     document.title = language === 'ja'
-      ? '江原 光紀 | 量子情報理論'
-      : 'Koki Ehara | Quantum Information Theory';
+      ? '江原 光紀 (Koki Ehara) | 量子情報理論'
+      : "Koki Ehara (江原 光紀) | Quantum Information Theory";
     document.querySelector('meta[name="description"]').content = language === 'ja'
-      ? '東京大学博士課程・江原光紀のホームページ。量子符号の代数・トポロジー、論理ゲート、魔法状態蒸留に関心があります。'
-      : 'Koki Ehara is a Ph.D. student at the University of Tokyo interested in the algebra and topology of quantum codes, logical gates, and magic state distillation.';
+      ? '東京大学博士課程・江原光紀（Koki Ehara）のホームページ。量子情報理論と耐故障量子計算に向けた量子誤り訂正符号を研究しています。'
+      : 'Koki Ehara (江原 光紀) is a Ph.D. student at the University of Tokyo researching quantum information theory and quantum error-correcting codes.';
     try { localStorage.setItem('koki-language', language); } catch (_) { /* Optional preference only. */ }
     if (updateURL) {
       try {
