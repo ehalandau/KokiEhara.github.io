@@ -1,32 +1,42 @@
 <!doctype html>
+<!-- After editing, sync the static Japanese page with node scripts/sync-ja.mjs. -->
 <html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Koki Ehara (江原 光紀) is a Ph.D. student at the University of Tokyo researching quantum information theory and quantum error-correcting codes.">
+  <title data-en="Koki Ehara | Quantum Information Theory, University of Tokyo" data-ja="江原光紀（Koki Ehara）｜東京大学・量子情報理論">Koki Ehara | Quantum Information Theory, University of Tokyo</title>
+  <meta name="description" content="Koki Ehara (江原光紀) is a Ph.D. student at the University of Tokyo studying quantum error-correcting codes, logical gates and magic state distillation." data-ja="東京大学大学院総合文化研究科・髙木研究室の博士課程に在籍する江原光紀（Koki Ehara）の研究者ページです。量子誤り訂正符号の代数的・位相的構造、論理ゲート、魔法状態蒸留に関する研究とプレプリントを紹介します。">
+  <link rel="canonical" href="https://ehalandau.github.io/KokiEhara.github.io/">
+  <link rel="alternate" hreflang="en" href="https://ehalandau.github.io/KokiEhara.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://ehalandau.github.io/KokiEhara.github.io/ja.html">
+  <link rel="alternate" hreflang="x-default" href="https://ehalandau.github.io/KokiEhara.github.io/">
   <meta name="theme-color" content="#ffffff">
   <script>
     try { if (localStorage.getItem("koki-theme") === "night") document.documentElement.dataset.theme = "night"; } catch (_) {}
   </script>
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://ehalandau.github.io/KokiEhara.github.io/">
-  <link rel="canonical" href="https://ehalandau.github.io/KokiEhara.github.io/">
-  <meta property="og:title" content="Koki Ehara (江原 光紀) | Quantum Information Theory">
-  <meta property="og:description" content="Koki Ehara (江原 光紀) is a Ph.D. student at the University of Tokyo researching quantum information theory and quantum error-correcting codes.">
-  <title>Koki Ehara (江原 光紀) | Quantum Information Theory</title>
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:title" content="Koki Ehara | Quantum Information Theory, University of Tokyo">
+  <meta property="og:description" content="Koki Ehara (江原光紀) is a Ph.D. student at the University of Tokyo studying quantum error-correcting codes, logical gates and magic state distillation.">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://ehalandau.github.io/KokiEhara.github.io/",
-  "name": "Koki Ehara (江原 光紀) | Quantum Information Theory",
+  "name": "Koki Ehara | Quantum Information Theory, University of Tokyo",
+  "inLanguage": "en",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://ehalandau.github.io/KokiEhara.github.io/#koki-ehara",
     "name": "Koki Ehara",
-    "alternateName": "江原 光紀",
+    "alternateName": [
+      "江原光紀",
+      "江原 光紀"
+    ],
     "url": "https://ehalandau.github.io/KokiEhara.github.io/",
-    "description": "Koki Ehara (江原 光紀) is a Ph.D. student at the University of Tokyo researching quantum information theory and quantum error-correcting codes.",
+    "description": "Koki Ehara (江原光紀) is a Ph.D. student at the University of Tokyo studying quantum error-correcting codes, logical gates and magic state distillation.",
     "sameAs": [
       "https://orcid.org/0009-0007-4173-8422"
     ],
@@ -38,20 +48,23 @@
     "knowsAbout": [
       "Quantum information theory",
       "Quantum error correction",
-      "Fault-tolerant quantum computing"
-    ]
+      "Fault-tolerant quantum computing",
+      "Logical gates",
+      "Magic state distillation"
+    ],
+    "image": "./assets/portrait.jpg?v=2"
   }
 }
   </script>
   <link rel="icon" href="./assets/favicon-day.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/style.css?v=20261205f">
-  <script src="./assets/main.js?v=20261205seo" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=20261219">
+  <script src="./assets/main.js?v=20261219" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content" data-ja="本文へ移動">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="#home" aria-label="Koki Ehara — home"><span class="brand-symbol" aria-hidden="true">k<span>e</span></span><span>Koki Ehara</span></a>
+      <a class="wordmark" href="#home" aria-label="Koki Ehara — home" data-label-en="Koki Ehara — home" data-label-ja="江原光紀 ホーム"><span class="brand-symbol" aria-hidden="true">k<span>e</span></span><span>Koki Ehara</span></a>
       <nav class="desktop-nav" aria-label="Main navigation" data-label-en="Main navigation" data-label-ja="メインナビゲーション">
         <a href="#about" data-en="About" data-ja="プロフィール">About</a>
         <a href="#research" data-en="Research" data-ja="研究">Research</a>
@@ -60,10 +73,10 @@
         <a href="#contact" data-en="Contact" data-ja="連絡先">Contact</a>
       </nav>
       <div class="header-controls">
-        <div class="language-switch" role="group" aria-label="Language" hidden>
-          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <div class="language-switch" role="group" aria-label="Language" data-label-en="Language" data-label-ja="言語">
+          <a href="./index.html" lang="en" hreflang="en" aria-current="page">EN</a>
           <span aria-hidden="true">/</span>
-          <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+          <a href="./ja.html" lang="ja" hreflang="ja">日本語</a>
         </div>
         <button class="theme-toggle" type="button" aria-label="Night mode" aria-pressed="false" title="Switch to night mode" hidden>
           <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
@@ -72,7 +85,7 @@
         <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" data-label-en="Open navigation" data-label-ja="メニューを開く" aria-label="Open navigation" hidden><span></span><span></span></button>
       </div>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" data-label-en="Mobile navigation" data-label-ja="モバイルナビゲーション" hidden>
       <a href="#about" data-en="About" data-ja="プロフィール">About</a>
       <a href="#research" data-en="Research" data-ja="研究">Research</a>
       <a href="#publications" data-en="Publications" data-ja="論文">Publications</a>
@@ -85,7 +98,7 @@
     <section id="home" class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="small-dot"></span><span data-en="Quantum Information Theory" data-ja="量子情報理論">Quantum Information Theory</span></p>
-        <h1 id="hero-title" aria-label="Koki Ehara">Koki<br>
+        <h1 id="hero-title" lang="en" aria-label="Koki Ehara">Koki<br>
           <span>Ehara<span class="name-dot">.</span></span></h1>
         <p class="japanese-name" lang="ja">江原 光紀</p>
         <p class="hero-role" data-en="Ph.D. Student · The University of Tokyo" data-ja="東京大学 · 博士課程">Ph.D. Student · The University of Tokyo</p>
@@ -99,7 +112,10 @@
         </nav>
       </div>
       <figure class="hero-portrait">
-        <img src="./assets/portrait.jpg?v=2" width="1405" height="1395" alt="Portrait of Koki Ehara" data-alt-en="Portrait of Koki Ehara" data-alt-ja="江原光紀の写真">
+        <picture>
+          <source type="image/webp" srcset="./assets/portrait-960.webp">
+          <img fetchpriority="high" src="./assets/portrait.jpg?v=2" width="1405" height="1395" alt="Portrait of Koki Ehara" data-alt-en="Portrait of Koki Ehara" data-alt-ja="江原光紀の写真">
+        </picture>
       </figure>
       <div class="hero-bottom">
         <a href="https://group.takagi-qi.com/en/" target="_blank" rel="noopener noreferrer"><span data-en="Takagi Quantum Information Theory Group" data-ja="髙木研究室 · 量子情報理論">Takagi Quantum Information Theory Group</span><svg class="link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 14 14"><path d="M3 11 11 3M3 3h8v8"/></svg></a>
@@ -189,9 +205,8 @@
 
   <footer class="site-footer container">
     <span>© <span id="copyright-year">2026</span> Koki Ehara</span>
-    <span data-en="Last updated · December 2026" data-ja="最終更新 · 2026年12月">Last updated · December 2026</span>
+    <span data-en="Last updated · December 19, 2026" data-ja="最終更新 · 2026年12月19日">Last updated · December 19, 2026</span>
     <a href="#home"><span data-en="Back to top" data-ja="ページ上部へ">Back to top</span><svg class="link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 14 14"><path d="M7 12V2M3 6l4-4 4 4"/></svg></a>
   </footer>
-  <noscript><p class="noscript-note">The English version is available without JavaScript. 日本語への切り替えにはJavaScriptを有効にしてください。</p></noscript>
 </body>
 </html>

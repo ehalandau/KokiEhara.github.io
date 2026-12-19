@@ -2,51 +2,53 @@
 
 // All content is present in HTML. JavaScript adds language, theme, and navigation.
 (function () {
-  const languageControls = document.querySelector('.language-switch');
   const menuButton = document.querySelector('.menu-toggle');
   const themeButton = document.querySelector('.theme-toggle');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const favicon = document.querySelector('link[rel="icon"]');
   const mobileNav = document.getElementById('mobile-nav');
-  let language = 'en';
-  let savedLanguage = null;
-  try { savedLanguage = localStorage.getItem('koki-language'); } catch (_) { /* Storage may be disabled. */ }
-  const queryLanguage = new URLSearchParams(window.location.search).get('lang');
-  if (queryLanguage === 'ja' || queryLanguage === 'en') language = queryLanguage;
-  else if (savedLanguage === 'ja') language = 'ja';
+  const language = document.documentElement.lang;
+  const languageLinks = document.querySelectorAll('.language-switch a');
+  const current = new URL(location.href);
+  const requested = current.searchParams.get('lang');
+  const localFile = location.protocol === 'file:';
 
-  function setLanguage(nextLanguage, updateURL) {
-    language = nextLanguage;
-    document.documentElement.lang = language;
-    document.querySelectorAll('[data-en][data-ja]').forEach(function (element) {
-      element.textContent = element.dataset[language];
-    });
-    document.querySelectorAll('[data-label-en][data-label-ja]').forEach(function (element) {
-      element.setAttribute('aria-label', element.getAttribute('data-label-' + language));
-    });
-    document.querySelectorAll('[data-alt-en][data-alt-ja]').forEach(function (element) {
-      element.setAttribute('alt', element.getAttribute('data-alt-' + language));
-    });
-    document.querySelectorAll('[data-lang]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.dataset.lang === language));
-    });
-    document.title = language === 'ja'
-      ? '江原 光紀 (Koki Ehara) | 量子情報理論'
-      : "Koki Ehara (江原 光紀) | Quantum Information Theory";
-    document.querySelector('meta[name="description"]').content = language === 'ja'
-      ? '東京大学博士課程・江原光紀（Koki Ehara）のホームページ。量子情報理論と耐故障量子計算に向けた量子誤り訂正符号を研究しています。'
-      : 'Koki Ehara (江原 光紀) is a Ph.D. student at the University of Tokyo researching quantum information theory and quantum error-correcting codes.';
-    try { localStorage.setItem('koki-language', language); } catch (_) { /* Optional preference only. */ }
-    if (updateURL) {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('lang', language);
-        window.history.replaceState(null, '', url);
-      } catch (_) { /* Local file previews may restrict history updates. */ }
-    }
-    updateMenuLabel();
-    updateThemeLabel();
+  function rememberLanguage(value) {
+    try { localStorage.setItem('koki-language', value); } catch (_) { /* Storage is optional. */ }
   }
+
+  function languageURL(lang) {
+    const english = localFile ? './index.html' : './';
+    const url = new URL(lang === 'ja' ? './ja.html' : english, location.href);
+    url.search = current.search;
+    url.searchParams.delete('lang');
+    url.hash = location.hash;
+    return url;
+  }
+
+  // Keep old shared links working. An explicit URL takes priority over a saved choice.
+  let preferred = language;
+  if (requested === 'ja' || requested === 'en') {
+    preferred = requested;
+    rememberLanguage(preferred);
+  } else if (language === 'en') {
+    try { if (localStorage.getItem('koki-language') === 'ja') preferred = 'ja'; } catch (_) {}
+  }
+  if (preferred !== language) {
+    location.replace(languageURL(preferred));
+    return;
+  }
+
+  function updateLanguageLinks() {
+    languageLinks.forEach(function (link) {
+      link.href = languageURL(link.hreflang);
+    });
+  }
+  updateLanguageLinks();
+  window.addEventListener('hashchange', updateLanguageLinks);
+  languageLinks.forEach(function (link) {
+    link.addEventListener('click', function () { rememberLanguage(link.hreflang); });
+  });
 
   function updateThemeLabel() {
     const night = document.documentElement.dataset.theme === 'night';
@@ -85,11 +87,8 @@
   themeButton.addEventListener('click', function () {
     setTheme(document.documentElement.dataset.theme === 'day' ? 'night' : 'day', true);
   });
-  languageControls.hidden = false;
   menuButton.hidden = false;
-  document.querySelectorAll('[data-lang]').forEach(function (button) {
-    button.addEventListener('click', function () { setLanguage(button.dataset.lang, true); });
-  });
+  updateMenuLabel();
   menuButton.addEventListener('click', function () {
     const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
     mobileNav.hidden = !willOpen;
@@ -132,5 +131,4 @@
     document.querySelectorAll('main section[id]').forEach(function (section) { observer.observe(section); });
   }
   document.getElementById('copyright-year').textContent = String(new Date().getFullYear());
-  setLanguage(language, false);
 })();
